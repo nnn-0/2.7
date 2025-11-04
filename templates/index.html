@@ -1,0 +1,809 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+/* Premium Hero Section */
+.premium-hero {
+    background: #ffffff;
+    padding: 120px 0 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.hero-title .highlight {
+    color: #204ecf;
+    position: relative;
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    color: #475569;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-premium {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-premium-primary {
+    background: #204ecf;
+    color: white;
+    border: 2px solid #204ecf;
+}
+
+.btn-premium-primary:hover {
+    background: #1a3ba3;
+    border-color: #1a3ba3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(32, 78, 207, 0.2);
+}
+
+.btn-premium-outline {
+    background: transparent;
+    color: #204ecf;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-premium-outline:hover {
+    background: #f8fafc;
+    border-color: #204ecf;
+    color: #204ecf;
+    transform: translateY(-2px);
+}
+
+/* Premium Talent Cards */
+.premium-talent-section {
+    padding: 100px 0;
+    background: #ffffff;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.section-title-premium {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle-premium {
+    font-size: 1.15rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.premium-carousel {
+    position: relative;
+    padding: 20px 60px;
+}
+
+.premium-talent-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    min-height: 340px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.premium-talent-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+    text-decoration: none;
+    color: inherit;
+}
+
+.talent-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.premium-talent-card:hover .talent-avatar {
+    transform: scale(1.05);
+}
+
+.talent-avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.talent-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    color: #059669;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.talent-verified-badge i {
+    font-size: 14px;
+}
+
+.talent-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.talent-skill {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.talent-company-info {
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}
+
+.company-label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+.company-name {
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Premium Carousel Controls */
+.carousel-control-premium {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    color: #204ecf;
+    opacity: 1;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-control-premium:hover {
+    background: #204ecf;
+    border-color: #204ecf;
+    color: white;
+    transform: scale(1.1);
+}
+
+.carousel-control-prev.carousel-control-premium {
+    left: 0;
+}
+
+.carousel-control-next.carousel-control-premium {
+    right: 0;
+}
+
+/* Internship Cards */
+.premium-internship-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.premium-internship-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+}
+
+.internship-badge-active {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Process Steps */
+.premium-process-section {
+    background: #f8fafc;
+    padding: 100px 0;
+    margin: 80px 0;
+    border-radius: 24px;
+}
+
+.process-step-premium {
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.process-step-premium:hover {
+    transform: translateY(-5px);
+}
+
+.process-number-premium {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid #204ecf;
+    color: #204ecf;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.process-step-premium:hover .process-number-premium {
+    background: #204ecf;
+    color: white;
+    transform: scale(1.1);
+}
+
+.process-arrow {
+    color: #cbd5e1;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Category Cards */
+.premium-category-section {
+    padding: 100px 0;
+    background: #f8fafc;
+    margin: 60px 0;
+    border-radius: 24px;
+}
+
+.category-card-premium {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.category-card-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.category-icon-premium {
+    width: 56px;
+    height: 56px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #204ecf;
+    font-size: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.category-card-premium:hover .category-icon-premium {
+    background: #204ecf;
+    color: white;
+    transform: rotate(5deg);
+}
+
+.category-card-premium.highlight {
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+}
+
+.category-card-premium.highlight h5,
+.category-card-premium.highlight p {
+    color: white;
+}
+
+.category-card-premium.highlight .category-icon-premium {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Features Section */
+.premium-features-section {
+    padding: 80px 0;
+}
+
+.feature-card-premium {
+    text-align: center;
+    padding: 32px 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card-premium:hover {
+    transform: translateY(-8px);
+}
+
+.feature-icon-premium {
+    width: 72px;
+    height: 72px;
+    background: #eff6ff;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #204ecf;
+    font-size: 32px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.feature-card-premium:hover .feature-icon-premium {
+    background: #204ecf;
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Smooth Scroll Animation */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .section-title-premium {
+        font-size: 2rem;
+    }
+    
+    .premium-carousel {
+        padding: 20px 10px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Premium Hero Section -->
+<section class="premium-hero">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1 class="hero-title" data-testid="hero-title">
+                Hire the <span class="highlight">Top 3%</span><br>of Student Talent
+            </h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">
+                StudentSmart is an exclusive network of the top students, developers, designers, and aspiring professionals ready to make an impact on your next project.
+            </p>
+            <div class="hero-cta-group">
+                {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('student_register') }}" class="btn-premium btn-premium-primary" data-testid="join-student-btn">
+                        <i class="fas fa-user-plus"></i> Join as Student
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn-premium btn-premium-outline" data-testid="student-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Student Login
+                    </a>
+                {% else %}
+                    {% if current_user.role == 'student' %}
+                        <a href="{{ url_for('student_dashboard') }}" class="btn-premium btn-premium-primary" data-testid="dashboard-btn">
+                            Go to Dashboard
+                        </a>
+                    {% endif %}
+                {% endif %}
+                <a href="{{ url_for('internships') }}" class="btn-premium btn-premium-outline" data-testid="explore-opportunities-btn">
+                    Explore Opportunities <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if featured_students %}
+<!-- Premium Featured Talent Section -->
+<section class="premium-talent-section animate-on-scroll">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="featured-talent-title">Featured Top Talent</h2>
+            <p class="section-subtitle-premium">Meet some of our verified student professionals</p>
+        </div>
+        
+        <div id="talentCarousel" class="carousel slide premium-carousel" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for i in range(0, featured_students|length, 3) %}
+                <div class="carousel-item {% if i == 0 %}active{% endif %}">
+                    <div class="row g-4">
+                        {% for profile in featured_students[i:i+3] %}
+                        <div class="col-md-4">
+                            <a href="{{ url_for('student_profile', user_id=profile.user.id) }}" class="premium-talent-card" data-testid="talent-card-{{ profile.user.id }}">
+                                <div class="talent-verified-badge">
+                                    <i class="fas fa-check-circle"></i> Verified Expert
+                                </div>
+                                {% if profile.profile_photo %}
+                                    <img src="{{ url_for('static', filename=profile.profile_photo) }}" alt="{{ profile.user.name }}" class="talent-avatar">
+                                {% else %}
+                                    <div class="talent-avatar-placeholder">{{ profile.user.name[:1] }}</div>
+                                {% endif %}
+                                <h5 class="talent-name">{{ profile.user.name }}</h5>
+                                {% if profile.skills %}
+                                    <p class="talent-skill">
+                                        <i class="fas fa-code"></i> {{ profile.skills[0].name }}
+                                    </p>
+                                {% endif %}
+                                <div class="talent-company-info">
+                                    <div class="company-label">PREVIOUSLY AT</div>
+                                    <div class="company-name">
+                                        {% if profile.experiences %}
+                                            <i class="fas fa-building"></i> {{ profile.experiences[0].company }}
+                                        {% elif profile.college %}
+                                            <i class="fas fa-university"></i> {{ profile.college }}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <button class="carousel-control-prev carousel-control-premium" type="button" data-bs-target="#talentCarousel" data-bs-slide="prev" data-testid="carousel-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-control-next carousel-control-premium" type="button" data-bs-target="#talentCarousel" data-bs-slide="next" data-testid="carousel-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if internships %}
+<!-- Premium Internships Section -->
+<section class="container my-5 animate-on-scroll">
+    <div class="section-header">
+        <h2 class="section-title-premium" data-testid="internships-title">Latest Internship Opportunities</h2>
+        <p class="section-subtitle-premium">Explore exciting opportunities from top companies</p>
+    </div>
+    
+    <div class="row g-4">
+        {% for internship in internships %}
+        <div class="col-md-6">
+            <div class="premium-internship-card" data-testid="internship-card-{{ internship.id }}">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h4 class="internship-title" style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">{{ internship.title }}</h4>
+                        <p class="internship-company" style="color: #64748b; margin: 0;">
+                            <i class="fas fa-building"></i> {{ internship.company }}
+                        </p>
+                    </div>
+                    <span class="internship-badge-active">Active</span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mb-3" style="color: #64748b; font-size: 0.9rem;">
+                    {% if internship.location %}
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i> {{ internship.location }}
+                    </div>
+                    {% endif %}
+                    {% if internship.duration %}
+                    <div>
+                        <i class="fas fa-clock"></i> {{ internship.duration }}
+                    </div>
+                    {% endif %}
+                    {% if internship.stipend %}
+                    <div>
+                        <i class="fas fa-rupee-sign"></i> {{ internship.stipend }}
+                    </div>
+                    {% endif %}
+                </div>
+                <p style="color: #64748b; margin-bottom: 1.5rem;">{{ internship.description[:150] }}...</p>
+                <a href="{{ url_for('internship_detail', id=internship.id) }}" class="btn btn-primary" data-testid="view-details-{{ internship.id }}">
+                    View Details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-5">
+        <a href="{{ url_for('internships') }}" class="btn-premium btn-premium-outline" data-testid="view-all-internships">
+            View All Internships <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- Premium Process Section -->
+<section class="container animate-on-scroll">
+    <div class="premium-process-section">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="process-title">Hiring Made Easy</h2>
+            <p class="section-subtitle-premium">Our streamlined process connects you with top talent in days</p>
+        </div>
+        
+        <div class="row align-items-center justify-content-center">
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">1</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Talk to Our Experts</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">An expert will work with you to understand your goals and technical needs.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-1">
+                <div class="process-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">2</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Hand-Selected Talent</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Within days, we'll introduce you to the right talent. Average time under 24 hours.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-1">
+                <div class="process-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">3</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">The Right Fit, Guaranteed</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Work on a trial basis, ensuring you hire the right people for the job.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Category Section -->
+<section class="container animate-on-scroll">
+    <div class="premium-category-section">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="talent-categories-title">Leverage World-class Talent</h2>
+            <p class="section-subtitle-premium">We are the largest network of top business, design, and technology talent</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Developers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Seasoned software engineers, coders, and architects with expertise across hundreds of technologies.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Designers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Expert UI, UX, Visual, and Interaction designers as well as a wide range of digital creative talent.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Marketing Experts</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Experts in digital marketing, growth marketing, content creation, and market research.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Management Consultants</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Finance experts, business strategists, consultants with experience from market research to FP&A.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Project Managers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Digital and technical project managers, scrum masters with expertise in numerous PM tools.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium highlight">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h5 style="font-weight: 700; margin-bottom: 12px;">Plus Thousands More</h5>
+                    <p style="margin: 0; line-height: 1.6;">Whatever skill your business requires, we have the top talent to meet your needs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Features Section -->
+<section class="premium-features-section animate-on-scroll">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="why-studentsmart-title">Why StudentSmart?</h2>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Top 3% Talent</h4>
+                    <p style="color: #64748b;">We rigorously screen and verify every student profile to ensure quality</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Fast Matching</h4>
+                    <p style="color: #64748b;">Get matched with opportunities that fit your skills and aspirations</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Trusted Platform</h4>
+                    <p style="color: #64748b;">Secure, professional, and built for student success</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Smooth scroll animation on page load and scroll
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate elements on scroll
+    const animateOnScroll = () => {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        elements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            if (elementTop < windowHeight - 100) {
+                element.classList.add('animated');
+            }
+        });
+    };
+    
+    // Initial check
+    animateOnScroll();
+    
+    // Check on scroll
+    window.addEventListener('scroll', animateOnScroll);
+});
+</script>
+{% endblock %}
